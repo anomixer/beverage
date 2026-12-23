@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BEVERAGE — BEyond VERA Gaming Experience</title>
+<meta name="description" content="An all-in-one 32 MB bootable ProDOS HDV bundling 11 Apple II + VERA games, music suites, demos, and SD utilities behind an animated Theme Park launcher." />
+<link rel="canonical" href="https://anomixer.github.io/beverage/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="BEVERAGE — BEyond VERA Gaming Experience" />
+<meta property="og:description" content="11 Apple II + VERA games, music players, demos, and utilities in one animated Theme Park ProDOS HDV. Boot straight in Apple2TS." />
+<meta property="og:url" content="https://anomixer.github.io/beverage/" />
+<meta property="og:image" content="https://anomixer.github.io/beverage/screenshot_night.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#070812" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="30" height="30" />
+      <span>BEVERAGE<small>Apple II · VERA</small></span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a class="play" href="https://apple2ts.com/?theme=dark&amp;slot2=vera&amp;tab=vera#https://github.com/anomixer/beverage/releases/latest/download/BEVERAGE.hdv.zip" target="_blank" rel="noopener">Play ↗</a>
+      <a href="#demo">Video</a>
+      <a href="#screenshots">Park</a>
+      <a href="#titles">Titles</a>
+      <a href="#features">Features</a>
+      <a href="#controls">Controls</a>
+      <a href="#build">Build</a>
+      <a class="gh" href="https://github.com/anomixer/beverage">GitHub ↗</a>
+    </nav>
+    <button id="themeToggle" class="theme-pill" type="button" aria-label="Toggle day or night theme">NIGHT</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>A2VERA · Apple //e · 11-in-1 ProDOS HDV</p>
+        <h1>
+          <span class="ac">BE</span>yond <span class="grad">VERA</span><br />
+          <span class="ac">G</span>aming <span class="ac">E</span>xperience.
+        </h1>
+        <p class="lede">
+          An all-in-one <strong>32 MB bootable ProDOS HDV</strong> bundling
+          <strong>11 Apple II + VERA</strong> games, stereo music suites, demos, and SD utilities
+          behind an animated <strong>Theme Park graphical launcher</strong> with dual Day/Night
+          themes and VRAM-streamed PSG music.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="https://apple2ts.com/?theme=dark&amp;slot2=vera&amp;tab=vera#https://github.com/anomixer/beverage/releases/latest/download/BEVERAGE.hdv.zip" target="_blank" rel="noopener">
+            ▶ Launch in Browser <span class="tag">Apple2TS</span>
+          </a>
+          <a class="btn secondary" href="https://github.com/anomixer/beverage/releases/latest/download/BEVERAGE.hdv.zip">
+            ↓ Download .hdv.zip <span class="tag">v1.0</span>
+          </a>
+        </div>
+
+        <p class="hint">
+          Opens Apple2TS in a new tab with VERA enabled in Slot 2 and the latest
+          <code>BEVERAGE.hdv.zip</code> loaded automatically. Click the emulator once for audio
+          and keyboard focus. Press <kbd>T</kbd> or click the canvas to toggle Day / Night.
+        </p>
+      </div>
+
+      <figure class="park-card">
+        <canvas id="parkCanvas" width="320" height="170" aria-label="Animated BEVERAGE Theme Park preview with rotating Ferris wheel, flying biplane, hot-air balloons, and chasing marquee lights. Click to toggle Day and Night theme."></canvas>
+        <figcaption>
+          <span>Live pixel preview · click to switch theme</span>
+          <b id="parkCaption">NIGHT · Over the Waves</b>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Demo video</p>
+        <h2>Watch BEVERAGE in action</h2>
+        <p>
+          Theme Park launcher, stereo PSG soundtracks, Wiki-style About viewer, and launching
+          titles straight from ProDOS.
+        </p>
+      </div>
+
+      <figure class="video-card">
+        <video id="demoVideo" controls preload="metadata" playsinline poster="screenshot_night.png">
+          <source src="beverage.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+          <a href="beverage.mp4">Download beverage.mp4</a>.
+        </video>
+        <figcaption>
+          <strong>BEVERAGE v1.0 Walkthrough</strong>
+          <span>beverage.mp4 · 14.4 MB</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Actual VERA output</p>
+        <h2>Two themes, auto-selected by your clock</h2>
+        <p>
+          On boot, <code>BEVERAGE.SYSTEM</code> queries ProDOS <code>GET_TIME</code> via
+          <code>CLOCK.SYSTEM</code>: <strong>06:00–17:59</strong> opens <strong>Sunny Park</strong>,
+          and <strong>18:00–05:59</strong> opens <strong>Neon Arcade</strong>.
+        </p>
+      </div>
+
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <a href="screenshot_day.png" target="_blank" rel="noopener" title="Open native 640×480 PNG">
+            <img src="screenshot_day.png" alt="BEVERAGE Day theme showing sunny blue sky, rolling green hills, Ferris wheel, marquee banner, and 10 attraction cards" width="640" height="480" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>DAY — Sunny Park</strong>
+            <span>♪ The Entertainer (7-ch PSG)</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshot_night.png" target="_blank" rel="noopener" title="Open native 640×480 PNG">
+            <img src="screenshot_night.png" alt="BEVERAGE Night theme showing starry indigo sky, neon skyline, glowing Ferris wheel, marquee banner, and 10 attraction cards" width="640" height="480" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>NIGHT — Neon Arcade</strong>
+            <span>♪ Over the Waves (6-ch PSG)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="titles">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">11 titles · 1 volume</p>
+        <h2>Everything inside BEVERAGE.hdv</h2>
+        <p>
+          Every title lives in its own ProDOS subdirectory with duplicate <code>PRODOS</code> and
+          <code>CLOCK.SYSTEM</code> stripped. Exiting a game via <code>QUIT</code> or
+          <code>BYE</code> returns straight back to the Theme Park launcher.
+        </p>
+      </div>
+
+      <div class="table-panel">
+        <div class="table-scroll">
+          <table class="titles">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Title</th>
+                <th scope="col">Category</th>
+                <th scope="col">ProDOS Path</th>
+                <th scope="col">GitHub Repo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">01</td><td class="name">Time Pilot (1982)</td><td><span class="cat cat-game">Arcade</span></td><td class="dir">/BEVERAGE/TIMEPILOT/</td><td class="repo"><a href="https://github.com/anomixer/Time-Pilot" target="_blank" rel="noopener">anomixer/Time-Pilot ↗</a></td></tr>
+              <tr><td class="num">02</td><td class="name">Mine Rescue (H.E.R.O.)</td><td><span class="cat cat-game">Arcade</span></td><td class="dir">/BEVERAGE/HERO/</td><td class="repo"><a href="https://github.com/anomixer/x16-hero-vera" target="_blank" rel="noopener">anomixer/x16-hero-vera ↗</a></td></tr>
+              <tr><td class="num">03</td><td class="name">Alter Ego</td><td><span class="cat cat-game">Arcade</span></td><td class="dir">/BEVERAGE/ALTEREGO/</td><td class="repo"><a href="https://github.com/anomixer/alter-ego" target="_blank" rel="noopener">anomixer/alter-ego ↗</a></td></tr>
+              <tr><td class="num">04</td><td class="name">Freegemas</td><td><span class="cat cat-game">Puzzle</span></td><td class="dir">/BEVERAGE/FREEGEMAS/</td><td class="repo"><a href="https://github.com/anomixer/freegemas" target="_blank" rel="noopener">anomixer/freegemas ↗</a></td></tr>
+              <tr><td class="num">05</td><td class="name">cx16-othello</td><td><span class="cat cat-game">Board</span></td><td class="dir">/BEVERAGE/OTHELLO/</td><td class="repo"><a href="https://github.com/anomixer/cx16-othello-vera" target="_blank" rel="noopener">anomixer/cx16-othello-vera ↗</a></td></tr>
+              <tr><td class="num">06</td><td class="name">Melodius ZSM Jukebox (94 tracks)</td><td><span class="cat cat-music">Music</span></td><td class="dir">/BEVERAGE/MELODIUS/</td><td class="repo"><a href="https://github.com/anomixer/veramusic" target="_blank" rel="noopener">anomixer/veramusic ↗</a></td></tr>
+              <tr><td class="num">07</td><td class="name">VERA Music Jukebox (6 PSG/PCM tracks)</td><td><span class="cat cat-music">Music</span></td><td class="dir">/BEVERAGE/JUKEBOX/</td><td class="repo"><a href="https://github.com/anomixer/veramusic" target="_blank" rel="noopener">anomixer/veramusic ↗</a></td></tr>
+              <tr><td class="num">08</td><td class="name">veratest 7-in-1 Demo Suite</td><td><span class="cat cat-tool">Demo</span></td><td class="dir">/BEVERAGE/VERATEST/</td><td class="repo"><a href="https://github.com/anomixer/veratest" target="_blank" rel="noopener">anomixer/veratest ↗</a></td></tr>
+              <tr><td class="num">09</td><td class="name">Apple II DeskTop VERA Mirror (Demo)</td><td><span class="cat cat-tool">Demo</span></td><td class="dir">/BEVERAGE/A2DMIRROR/</td><td class="repo"><a href="https://github.com/anomixer/a2d-vera" target="_blank" rel="noopener">anomixer/a2d-vera ↗</a></td></tr>
+              <tr><td class="num">10</td><td class="name">VeraSDEdit (Hex Sector Editor)</td><td><span class="cat cat-tool">Utility</span></td><td class="dir">/BEVERAGE/VERASDEDIT/</td><td class="repo"><a href="https://github.com/anomixer/verasdtool" target="_blank" rel="noopener">anomixer/verasdtool ↗</a></td></tr>
+              <tr><td class="num">11</td><td class="name">VeraSDFormat (FAT32 Formatter)</td><td><span class="cat cat-tool">Utility</span></td><td class="dir">/BEVERAGE/VERASDFMT/</td><td class="repo"><a href="https://github.com/anomixer/verasdtool" target="_blank" rel="noopener">anomixer/verasdtool ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Under the hood</p>
+        <h2>Fast 65C02 rendering &amp; clean ProDOS chaining</h2>
+        <p>
+          <code>BEVERAGE.SYSTEM</code> compiles to 19,881 bytes at <code>$2000</code>, leaving
+          roughly 10 KB of headroom below ProDOS MLI buffers (<code>$9600</code>).
+        </p>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat">
+          <span class="tag">VERA FX + 65C02 RLE</span>
+          <h3>Instant plaza redraws</h3>
+          <p>
+            Pre-rendered <code>PARKDAY.RLE</code> and <code>PARKNGT.RLE</code> scenes stream from
+            a 4 KB buffer directly into VERA via hand-written 65C02 assembly (<code>src/rle.s</code>),
+            paired with VERA FX 4-byte Cache Write fills and border-only selection updates.
+          </p>
+        </article>
+        <article class="feat">
+          <span class="tag">Stereo PSG</span>
+          <h3>VRAM-streamed park soundtrack</h3>
+          <p>
+            <em>The Entertainer</em> (11.9 KB at <code>$13500</code>) and <em>Over the Waves</em>
+            (13.8 KB at <code>$18000</code>) live right in VERA VRAM for zero-disk-thrash stereo
+            looping. Redraws and page flips pause PSG cleanly so notes never drag.
+          </p>
+        </article>
+        <article class="feat">
+          <span class="tag">Wiki About Viewer</span>
+          <h3>A2VERA encyclopedia &amp; photo</h3>
+          <p>
+            Press <kbd>?</kbd> or click the top-right <code>?</code> button to browse two
+            RLE-compressed Wiki pages featuring a real A2VERA EV1 + VERA X6.1 hardware photo and
+            automatic Light / Dark Wikipedia palettes.
+          </p>
+        </article>
+        <article class="feat">
+          <span class="tag">ProDOS MLI</span>
+          <h3>Return-to-BEVERAGE QUIT selector</h3>
+          <p>
+            A position-independent <code>$0300</code> trampoline chains into any
+            <code>.SYSTEM</code> or <code>BASIC.SYSTEM</code> app, while a custom LC Bank 2
+            <code>$D100</code> selector catches <code>MLI QUIT</code> and reloads BEVERAGE instead
+            of Bitsy Bye.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="controls">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Controls</p>
+        <h2>Keyboard &amp; Apple Mouse Card</h2>
+      </div>
+
+      <ul class="keys" aria-label="Launcher controls">
+        <li><span>Select attraction</span><span class="combo"><kbd>Arrows</kbd><kbd>WASD</kbd><kbd>Mouse</kbd></span></li>
+        <li><span>Launch selected title</span><span class="combo"><kbd>Enter</kbd><kbd>Space</kbd><kbd>Click</kbd></span></li>
+        <li><span>Toggle Day / Night theme</span><span class="combo"><kbd>T</kbd></span></li>
+        <li><span>Mute / unmute PSG music</span><span class="combo"><kbd>M</kbd></span></li>
+        <li><span>Open Wiki About viewer</span><span class="combo"><kbd>?</kbd><kbd>H</kbd></span></li>
+        <li><span>Quit launcher</span><span class="combo"><kbd>Q</kbd><kbd>Esc</kbd></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="build">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Build &amp; run</p>
+        <h2>Rebuild from source or boot locally</h2>
+        <p>
+          Requires <code>llvm-mos-sdk</code>, Node.js, Python 3 + Pillow, and
+          <code>cadius.exe</code>. If sibling app repositories under <code>..\</code> are missing,
+          <code>build.bat</code> prompts before cloning them.
+        </p>
+      </div>
+
+      <pre class="code"><span class="c">REM Rebuild assets, BEVERAGE.SYSTEM, and 32 MB BEVERAGE.hdv</span>
+<span class="p">.\build.bat</span>
+
+<span class="c">REM Boot locally in AppleWin (VERA fork, Slot 2)</span>
+<span class="p">..\AppleWin\Release\AppleWin.exe</span> -s2 vera -s7 hdc -h1 .\BEVERAGE.hdv -power-on</pre>
+
+      <ul class="build-notes">
+        <li>Also works with VERA in Slot 4 (<code>-s4 vera</code>) and Apple Mouse Card in Slot 4/5 (auto-skips VERA’s slot).</li>
+        <li><code>BEVERAGE.hdv</code> packs 415 files and 39 directories with ~8.8 MB (18,038 blocks) free.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-links">
+        <a href="https://github.com/anomixer/beverage">Source on GitHub ↗</a>
+        <a href="https://github.com/anomixer/beverage/releases/latest">Releases ↗</a>
+        <a href="https://apple2ts.com/?theme=dark&amp;slot2=vera&amp;tab=vera#https://github.com/anomixer/beverage/releases/latest/download/BEVERAGE.hdv.zip" target="_blank" rel="noopener">Apple2TS ↗</a>
+        <a href="https://anomixer.github.io/veramusic/">VERA Music ↗</a>
+      </div>
+      <div>anomixer's Apple II VERA collection v1.0</div>
+    </div>
+    <p class="credits">
+      VERA is the FPGA video and audio board from the Commander X16 project by
+      <a href="https://github.com/fvdhoef/vera-module">Frank van den Hoef</a>; the Apple II port and
+      <a href="https://apple2ts.com/">Apple2TS</a> emulator come from
+      <a href="https://github.com/ct6502">Chris Torrence</a> and contributors. Park soundtracks
+      arrange Scott Joplin’s <em>The Entertainer</em> (1902) and Juventino Rosas’s
+      <em>Over the Waves</em> (1888). All bundled games and tools remain credited to their
+      respective authors.
+    </p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('parkCanvas');
+  const ctx = canvas.getContext('2d');
+  const btn = document.getElementById('themeToggle');
+  const caption = document.getElementById('parkCaption');
+  const W = canvas.width, H = canvas.height;
+
+  const hour = new Date().getHours();
+  let isDay = hour >= 6 && hour < 18; // match BEVERAGE.SYSTEM: 06:00-17:59 DAY, 18:00-05:59 NIGHT
+  const apple2tsLinks = document.querySelectorAll('a[href^="https://apple2ts.com/"]');
+  const demoVideo = document.getElementById('demoVideo');
+
+  const stars = Array.from({ length: 42 }, (_, i) => ({
+    x: (i * 73 + 17) % W,
+    y: (i * 29 + 7) % 105,
+    p: (i * 1.7) % (Math.PI * 2),
+    big: i % 5 === 0
+  }));
+
+  const clouds = [
+    { x: 24, y: 24, w: 34, s: 0.14 },
+    { x: 145, y: 18, w: 42, s: 0.10 },
+    { x: 210, y: 42, w: 28, s: 0.17 }
+  ];
+
+  const balloons = [
+    { x: 64, baseY: 72, color: '#ff3ea5', stripe: '#ffd166', phase: 0.0 },
+    { x: 182, baseY: 82, color: '#39d5ff', stripe: '#ffffff', phase: 2.3 }
+  ];
+
+  const buildings = [
+    { x: 0, w: 24, h: 48 }, { x: 22, w: 18, h: 36 }, { x: 38, w: 28, h: 62 },
+    { x: 64, w: 20, h: 40 }, { x: 82, w: 26, h: 52 }, { x: 108, w: 22, h: 34 },
+    { x: 132, w: 30, h: 56 }, { x: 162, w: 20, h: 38 }, { x: 182, w: 28, h: 46 },
+    { x: 212, w: 24, h: 32 }, { x: 238, w: 22, h: 44 }, { x: 282, w: 24, h: 36 },
+    { x: 304, w: 20, h: 50 }
+  ];
+
+  const planeTrail = [];
+  let planeX = -32;
+  let wheelAngle = 0;
+  let t = 0;
+
+  function applyTheme() {
+    document.body.classList.toggle('theme-day', isDay);
+    btn.textContent = isDay ? 'DAY' : 'NIGHT';
+    caption.textContent = isDay ? 'DAY · The Entertainer' : 'NIGHT · Over the Waves';
+    const nextTheme = isDay ? 'light' : 'dark';
+    apple2tsLinks.forEach((a) => {
+      a.href = a.href.replace(/([?&]theme=)(dark|light)/, `$1${nextTheme}`);
+    });
+    if (demoVideo) {
+      demoVideo.poster = isDay ? 'screenshot_day.png' : 'screenshot_night.png';
+    }
+  }
+
+  function toggleTheme() {
+    isDay = !isDay;
+    applyTheme();
+  }
+
+  btn.addEventListener('click', toggleTheme);
+  canvas.addEventListener('click', toggleTheme);
+  window.addEventListener('keydown', (e) => {
+    if ((e.key === 't' || e.key === 'T') && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+      toggleTheme();
+    }
+  });
+
+  function drawSky() {
+    const bands = isDay
+      ? ['#3ea8ff', '#58b8ff', '#7acaff', '#a2ddff', '#c9ecff']
+      : ['#0a0d22', '#121536', '#1e1948', '#331d56', '#4a215e'];
+    const bh = Math.ceil(132 / bands.length);
+    bands.forEach((c, i) => {
+      ctx.fillStyle = c;
+      ctx.fillRect(0, i * bh, W, bh + 1);
+    });
+
+    if (isDay) {
+      // Sun (round with soft halo)
+      ctx.fillStyle = 'rgba(255, 243, 176, 0.35)';
+      ctx.beginPath();
+      ctx.arc(39, 28, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff3b0';
+      ctx.beginPath();
+      ctx.arc(39, 28, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath();
+      ctx.arc(39, 28, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Drifting clouds
+      clouds.forEach((cl) => {
+        cl.x += cl.s;
+        if (cl.x > W + 10) cl.x = -cl.w - 12;
+        const cx = Math.round(cl.x);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cx + 4, cl.y, cl.w - 8, 8);
+        ctx.fillRect(cx, cl.y + 4, cl.w, 6);
+        ctx.fillStyle = '#dceeff';
+        ctx.fillRect(cx + 2, cl.y + 9, cl.w - 4, 2);
+      });
+    } else {
+      // Twinkling stars
+      stars.forEach((s) => {
+        const bright = Math.sin(t * 2.2 + s.p) > -0.15;
+        ctx.fillStyle = bright ? '#ffffff' : '#6c72a8';
+        ctx.fillRect(s.x, s.y, s.big ? 2 : 1, s.big ? 2 : 1);
+      });
+      // Crescent moon (transparent cutout so sky gradient shows cleanly)
+      const mx = 40, my = 26, rOuter = 11, rInner = 9.5;
+      for (let dy = -rOuter; dy <= rOuter; dy++) {
+        for (let dx = -rOuter; dx <= rOuter; dx++) {
+          const dOut = dx * dx + dy * dy;
+          if (dOut <= rOuter * rOuter) {
+            const ix = dx - 5, iy = dy + 3;
+            const dIn = ix * ix + iy * iy;
+            if (dIn >= rInner * rInner) {
+              ctx.fillStyle = dOut >= (rOuter - 1.4) * (rOuter - 1.4) ? '#ffd166' : '#fff3b0';
+              ctx.fillRect(mx + dx, my + dy, 1, 1);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function drawBalloons() {
+    balloons.forEach((b) => {
+      const x = Math.round(b.x + Math.sin(t * 0.7 + b.phase) * 5);
+      const y = Math.round(b.baseY + Math.sin(t * 1.1 + b.phase) * 6);
+      // Envelope
+      ctx.fillStyle = b.color;
+      ctx.fillRect(x - 6, y - 9, 12, 12);
+      ctx.fillRect(x - 4, y - 11, 8, 16);
+      // Stripe
+      ctx.fillStyle = b.stripe;
+      ctx.fillRect(x - 2, y - 11, 4, 15);
+      // Ropes & basket
+      ctx.fillStyle = isDay ? '#6c4f3d' : '#a2a7c4';
+      ctx.fillRect(x - 2, y + 5, 1, 4);
+      ctx.fillRect(x + 2, y + 5, 1, 4);
+      ctx.fillStyle = '#b5651d';
+      ctx.fillRect(x - 3, y + 9, 6, 4);
+    });
+  }
+
+  function drawHillsAndSkyline() {
+    if (isDay) {
+      // Back hill
+      ctx.fillStyle = '#48b865';
+      for (let x = 0; x < W; x += 2) {
+        const y = Math.round(126 + Math.sin(x * 0.025) * 10);
+        ctx.fillRect(x, y, 2, H - y);
+      }
+      // Front hill
+      ctx.fillStyle = '#2d9e4d';
+      for (let x = 0; x < W; x += 2) {
+        const y = Math.round(140 + Math.cos(x * 0.032 + 1) * 7);
+        ctx.fillRect(x, y, 2, H - y);
+      }
+      // Path stripe
+      ctx.fillStyle = '#e7d5a8';
+      ctx.fillRect(0, 156, W, 14);
+      ctx.fillStyle = '#d4bf8b';
+      ctx.fillRect(0, 156, W, 2);
+    } else {
+      // Neon skyline silhouettes
+      buildings.forEach((b, bi) => {
+        const top = 148 - b.h;
+        ctx.fillStyle = bi % 2 === 0 ? '#111428' : '#181a36';
+        ctx.fillRect(b.x, top, b.w, b.h + 22);
+        // Glowing windows
+        for (let wy = top + 6; wy < 142; wy += 8) {
+          for (let wx = b.x + 4; wx < b.x + b.w - 4; wx += 6) {
+            const seed = (wx * 13 + wy * 7 + bi * 19) % 11;
+            if (seed < 4) {
+              ctx.fillStyle = (seed === 0 && Math.sin(t * 2 + wx) > 0.2)
+                ? '#ff3ea5'
+                : (seed === 1 ? '#39d5ff' : '#ffd166');
+              ctx.fillRect(wx, wy, 3, 4);
+            }
+          }
+        }
+      });
+      // Ground
+      ctx.fillStyle = '#0c1022';
+      ctx.fillRect(0, 148, W, 22);
+      ctx.fillStyle = '#39d5ff';
+      ctx.fillRect(0, 148, W, 1);
+      ctx.fillStyle = '#ff3ea5';
+      ctx.fillRect(0, 156, W, 1);
+    }
+  }
+
+  function drawFerrisWheel() {
+    const cx = 258, cy = 86, r = 46;
+    const spokes = 8;
+
+    // A-frame support legs
+    ctx.strokeStyle = isDay ? '#1b4965' : '#6c77a8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, 154);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + 26, 154);
+    ctx.stroke();
+
+    // Base bar
+    ctx.fillStyle = isDay ? '#c92a2a' : '#ff3ea5';
+    ctx.fillRect(cx - 32, 152, 64, 4);
+
+    // Outer & inner rims
+    ctx.strokeStyle = isDay ? '#ffffff' : '#39d5ff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = isDay ? '#ffd166' : '#ff3ea5';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 9, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Spokes + upright gondolas
+    const gondolaColors = isDay
+      ? ['#e63946', '#ff9f1c', '#2a9d8f', '#4361ee']
+      : ['#ff3ea5', '#ffd166', '#39d5ff', '#8ee36b'];
+
+    for (let i = 0; i < spokes; i++) {
+      const a = wheelAngle + (i * Math.PI * 2) / spokes;
+      const gx = cx + Math.cos(a) * r;
+      const gy = cy + Math.sin(a) * r;
+
+      // Spoke
+      ctx.strokeStyle = isDay ? '#d8e2dc' : '#4a5588';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(gx, gy);
+      ctx.stroke();
+
+      // Rim bulb
+      const bulbOn = ((Math.floor(t * 6) + i) % 2) === 0;
+      ctx.fillStyle = bulbOn ? (isDay ? '#ffd166' : '#ffffff') : (isDay ? '#ff7700' : '#ff3ea5');
+      ctx.fillRect(Math.round(gx) - 1, Math.round(gy) - 1, 3, 3);
+
+      // Upright gondola hanging below hinge
+      const rx = Math.round(gx);
+      const ry = Math.round(gy);
+      ctx.fillStyle = isDay ? '#333' : '#ccd';
+      ctx.fillRect(rx, ry, 1, 4);
+      ctx.fillStyle = gondolaColors[i % gondolaColors.length];
+      ctx.fillRect(rx - 5, ry + 4, 10, 7);
+      ctx.fillStyle = isDay ? '#fff8e1' : '#ffffff';
+      ctx.fillRect(rx - 3, ry + 5, 6, 3);
+    }
+
+    // Center hub
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = isDay ? '#c92a2a' : '#ff3ea5';
+    ctx.fillRect(cx - 2, cy - 2, 4, 4);
+  }
+
+  function drawBiplane() {
+    planeX += 0.95;
+    if (planeX > W + 40) {
+      planeX = -34;
+      planeTrail.length = 0;
+    }
+    const px = Math.round(planeX);
+    const py = Math.round(36 + Math.sin(t * 2.4) * 5);
+
+    // Exhaust puffs
+    if (Math.floor(t * 60) % 5 === 0) {
+      planeTrail.push({ x: px - 10, y: py + 1, life: 1.0 });
+    }
+    for (let i = planeTrail.length - 1; i >= 0; i--) {
+      const p = planeTrail[i];
+      p.life -= 0.025;
+      if (p.life <= 0) {
+        planeTrail.splice(i, 1);
+        continue;
+      }
+      ctx.fillStyle = isDay
+        ? `rgba(255,255,255,${p.life * 0.75})`
+        : `rgba(57,213,255,${p.life * 0.6})`;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), 3, 2);
+    }
+
+    // Tail fin
+    ctx.fillStyle = '#e63946';
+    ctx.fillRect(px - 10, py - 4, 4, 5);
+    // Fuselage
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(px - 8, py, 16, 4);
+    ctx.fillStyle = '#e63946';
+    ctx.fillRect(px + 2, py, 6, 4);
+    // Cockpit / pilot
+    ctx.fillStyle = isDay ? '#1b4965' : '#39d5ff';
+    ctx.fillRect(px - 2, py - 2, 4, 2);
+    // Upper & lower wings
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(px - 3, py - 5, 9, 2);
+    ctx.fillRect(px - 2, py + 4, 8, 2);
+    // Strut
+    ctx.fillStyle = '#888';
+    ctx.fillRect(px + 1, py - 3, 1, 7);
+    // Spinning propeller
+    ctx.fillStyle = isDay ? '#111' : '#ffffff';
+    if (Math.floor(t * 24) % 2 === 0) {
+      ctx.fillRect(px + 9, py - 3, 1, 9);
+    } else {
+      ctx.fillRect(px + 9, py - 1, 1, 5);
+    }
+    // Small banner tail icon
+    ctx.fillStyle = isDay ? '#ff7700' : '#ff3ea5';
+    ctx.fillRect(px - 15, py + 1, 4, 1);
+  }
+
+  function drawMarquee() {
+    const mx = 16, my = 112, mw = 178, mh = 28;
+    // Frame
+    ctx.fillStyle = isDay ? '#c92a2a' : '#2a1647';
+    ctx.fillRect(mx, my, mw, mh);
+    ctx.fillStyle = isDay ? '#e63946' : '#ff3ea5';
+    ctx.fillRect(mx + 3, my + 3, mw - 6, mh - 6);
+    ctx.fillStyle = isDay ? '#ffd166' : '#140c29';
+    ctx.fillRect(mx + 5, my + 5, mw - 10, mh - 10);
+
+    // Chasing marquee bulbs
+    const step = 10;
+    const phase = Math.floor(t * 8);
+    const bulbPalette = isDay
+      ? ['#ffffff', '#ffd166', '#ff7700', '#39d5ff']
+      : ['#ff3ea5', '#ffd166', '#39d5ff', '#8ee36b'];
+    let idx = 0;
+    for (let x = mx + 2; x <= mx + mw - 4; x += step) {
+      ctx.fillStyle = bulbPalette[(idx + phase) % bulbPalette.length];
+      ctx.fillRect(x, my + 1, 3, 3);
+      ctx.fillStyle = bulbPalette[(idx + phase + 2) % bulbPalette.length];
+      ctx.fillRect(x, my + mh - 4, 3, 3);
+      idx++;
+    }
+
+    // Banner text
+    ctx.font = 'bold 10px ui-monospace, Menlo, Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = isDay ? '#1b1b1b' : '#000000';
+    ctx.fillText('★ BEVERAGE Theme Park ★', mx + mw / 2 + 1, my + mh / 2 + 1);
+    ctx.fillStyle = isDay ? '#ffffff' : '#ffd166';
+    ctx.fillText('★ BEVERAGE Theme Park ★', mx + mw / 2, my + mh / 2);
+  }
+
+  function frame() {
+    t += 0.016;
+    wheelAngle += 0.0085;
+
+    drawSky();
+    drawBalloons();
+    drawHillsAndSkyline();
+    drawFerrisWheel();
+    drawBiplane();
+    drawMarquee();
+
+    requestAnimationFrame(frame);
+  }
+
+  applyTheme();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

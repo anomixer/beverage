@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#0d1024"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="5.5" fill="none" stroke="#ff9f1c" stroke-width="1.5"/>
+  <!-- Ferris wheel -->
+  <circle cx="16" cy="14" r="9.5" fill="none" stroke="#39d5ff" stroke-width="1.6"/>
+  <g stroke="#39d5ff" stroke-width="1" opacity="0.85">
+    <line x1="16" y1="4.5" x2="16" y2="23.5"/>
+    <line x1="6.5" y1="14" x2="25.5" y2="14"/>
+    <line x1="9.3" y1="7.3" x2="22.7" y2="20.7"/>
+    <line x1="22.7" y1="7.3" x2="9.3" y2="20.7"/>
+  </g>
+  <!-- Support legs -->
+  <path d="M10.5 27.5 L16 14 L21.5 27.5" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="8" y1="27.5" x2="24" y2="27.5" stroke="#ff3ea5" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Hub & gondolas -->
+  <circle cx="16" cy="14" r="2" fill="#ffd166"/>
+  <circle cx="16" cy="4.5" r="1.9" fill="#ff3ea5"/>
+  <circle cx="25.5" cy="14" r="1.9" fill="#ff9f1c"/>
+  <circle cx="6.5" cy="14" r="1.9" fill="#8ee36b"/>
+  <circle cx="16" cy="23.5" r="1.9" fill="#ff3ea5"/>
+</svg>
